@@ -11,7 +11,7 @@ import frc.robot.subsystems.MotorTestingSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
-
+import frc.robot.subsystems.MotorMovement;
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
  * "declarative" paradigm, very little robot logic should actually be handled in the {@link Robot}
@@ -20,15 +20,17 @@ import edu.wpi.first.wpilibj2.command.button.Trigger;
  */
 public class RobotContainer {
   // The robot's subsystems and commands are defined here...
-
+ private final MotorMovement m_MotorMovement = new MotorMovement();
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController m_driverController =
       new CommandXboxController(OperatorConstants.kDriverControllerPort);
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
+    m_MotorMovement.setDefaultCommand(m_MotorMovement.run(() -> m_MotorMovement.motorStop()));
     // Configure the trigger bindings
-    configureBindings();
+    configureBindings();{
+    }
   }
 
   /**
@@ -41,7 +43,9 @@ public class RobotContainer {
    * joysticks}.
    */
   private void configureBindings() {
-    // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
+   m_driverController.rightTrigger().whileTrue(m_MotorMovement.run(() -> m_MotorMovement.setmMotor(0.5)))
+   ;
+   m_driverController.leftTrigger().whileTrue(m_MotorMovement.run(() -> m_MotorMovement.setmMotor(-0.5)))
     new Trigger(m_exampleSubsystem::exampleCondition)
         .onTrue(new ExampleCommand(m_exampleSubsystem));
 
